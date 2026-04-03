@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0f;
+    color: #e8e0d6;
+    font-family: 'Lora', serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 50% 10%, rgba(255,255,255,0.9), transparent),
+      radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 45% 45%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 80% 15%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 65% 75%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 5% 50%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1.5px 1.5px at 55% 90%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 35% 5%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 95% 30%, rgba(255,255,255,0.6), transparent);
+    pointer-events: none;
+    z-index: 0;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+  }
+
+  section {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+  }
+
+  .hero {
+    background: linear-gradient(180deg, #0a0a0f 0%, #1a1025 50%, #0a0a0f 100%);
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #f5c6a0, #e8a0bf, #c8a0e8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeInUp 1.5s ease-out;
+  }
+
+  .hero .subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: #a89b8c;
+    margin-top: 20px;
+    animation: fadeInUp 1.5s ease-out 0.3s both;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    animation: bounce 2s infinite;
+    font-size: 1.5rem;
+    color: #a89b8c;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+
+  .story-section {
+    background: linear-gradient(180deg, #0a0a0f 0%, transparent 15%, transparent 85%, #0a0a0f 100%);
+  }
+
+  .story-section:nth-child(even) {
+    background: linear-gradient(180deg, #0a0a0f 0%, rgba(26,16,37,0.3) 50%, #0a0a0f 100%);
+  }
+
+  .chapter-img {
+    width: min(90vw, 600px);
+    height: min(60vw, 400px);
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease-out;
+  }
+
+  .chapter-img.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .chapter-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #c8a0e8;
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out 0.2s;
+  }
+
+  .chapter-number.visible { opacity: 1; transform: translateY(0); }
+
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 700;
+    color: #f5c6a0;
+    margin-bottom: 25px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out 0.3s;
+  }
+
+  .chapter-title.visible { opacity: 1; transform: translateY(0); }
+
+  .chapter-text {
+    max-width: 650px;
+    text-align: center;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    line-height: 1.9;
+    color: #c8bfb4;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out 0.4s;
+    margin-bottom: 15px;
+  }
+
+  .chapter-text.visible { opacity: 1; transform: translateY(0); }
+
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c8a0e8, transparent);
+    margin: 20px auto;
+    opacity: 0;
+    transition: all 0.8s ease-out 0.35s;
+  }
+
+  .divider.visible { opacity: 1; }
+
+  .quote {
+    font-style: italic;
+    color: #e8a0bf;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    text-align: center;
+    max-width: 550px;
+    line-height: 1.8;
+    margin: 20px 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out 0.5s;
+  }
+
+  .quote.visible { opacity: 1; transform: translateY(0); }
+
+  .finale {
+    background: linear-gradient(180deg, #0a0a0f 0%, #1a1025 50%, #0a0a0f 100%);
+    text-align: center;
+  }
+
+  .finale h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    background: linear-gradient(135deg, #f5c6a0, #e8a0bf, #c8a0e8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+  }
+
+  .finale p {
+    font-size: 1.2rem;
+    color: #a89b8c;
+    font-style: italic;
+  }
+
+  .heart {
+    font-size: 3rem;
+    animation: heartbeat 1.5s infinite;
+    display: inline-block;
+    margin-top: 30px;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: rgba(200, 160, 232, 0.3);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: float linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+    document.body.appendChild(p);
+  }
+</script>
+
+<section class="hero">
+  <h1>Our Story</h1>
+  <p class="subtitle">Waste of time -> Best of the times</p>
+  <div class="scroll-hint">&#x25BC;</div>
+</section>
+
+<section class="story-section">
+  <img class="chapter-img" src="images/chapter1.png" alt="First meeting at study session">
+  <div class="chapter-number">Chapter One</div>
+  <h2 class="chapter-title">The First Glance</h2>
+  <div class="divider"></div>
+  <p class="chapter-text">
+    It started with a group study. I spent 3-4 hours preparing everything for 
+    SAT math. When I saw the new p4s, I noticed her eyes and eyeglasses. 
+    Beautiful, big, brown eyes behind round glasses. She didn't notice me noticing.
+  </p>
+  <p class="quote">"This will only be a waste of time," she said for the session I prepared. I refuted by saying "you are free to leave ".</p>
+</section>
+
+<section class="story-section">
+  <img class="chapter-img" src="images/chapter2.png" alt="Playing UNO and board games">
+  <div class="chapter-number">Chapter Two</div>
+  <h2 class="chapter-title">Moments Between Us</h2>
+  <div class="divider"></div>
+  <p class="chapter-text">
+    We had lot of memories in 6-7 month period including Halloween celebration, uno games, volunteering activities, business camp, internet cafe. 
+    But one day, while playing UNO, 
+    I saw something different, how cute and childish she could be. That was the moment. 
+    That was when something inside me shifted.
+  </p>
+</section>
+
+<section class="story-section">
+  <img class="chapter-img" src="images/chapter3.png" alt="Walking home together at dusk">
+  <div class="chapter-number">Chapter Three</div>
+  <h2 class="chapter-title">The 40-Minute Walk</h2>
+  <div class="divider"></div>
+  <p class="chapter-text">
+    On that exact uno day, we went to Internet cafe, me, her, and our best friends who were dating. 
+    We walked behind them, just the two of us. Cards, laughter, conversation. 
+    Then the walk home after doing our works there, 40, maybe 45 minutes. In that walk, I saw everything: 
+    how childish and cute she could be, and how deeply mature her thoughts were. 
+    Something inside me woke up, something I hadn't felt since childhood.
+  </p>
+  <p class="quote">That walk sparked something I forgot I had. And this was the moment I was sure about my feelings</p>
+</section>
+
+<section class="story-section">
+  <img class="chapter-img" src="images/chapter4.png" alt="Late night messaging">
+  <div class="chapter-number">Chapter Four</div>
+  <h2 class="chapter-title">Every Single Day</h2>
+  <div class="divider"></div>
+  <p class="chapter-text">
+    We started chatting. Every day. Messages back and forth, getting closer and closer. 
+    The distance between us was shrinking with every word, every emoji, every late-night conversation.
+  </p>
+</section>
+
+<section class="story-section">
+  <img class="chapter-img" src="images/chapter5.png" alt="Holding hands shyly">
+  <div class="chapter-number">Chapter Five</div>
+  <h2 class="chapter-title">"Why Are Your Hands So Cold?"</h2>
+  <div class="divider"></div>
+  <p class="chapter-text">
+    First time she was with her best friend. Her best friend said, how cold her hands are. I didn't ask. I just held her hands 
+    for 5-10 seconds. She turned tomato red.
+  </p>
+  <p class="chapter-text">
+    In the second time pizza night, horror comedy movie with the group. She said how cold her hands are. 
+    This time I asked: "Want me to warm them?" She agreed. We both were so shy. 
+    But I held her hands for 2-5 minutes.
+  </p>
+  <p class="quote">"Why so cold are they?", "Because Im Elsa"</p>
+</section>
+
+<section class="story-section">
+  <img class="chapter-img" src="images/chapter6.png" alt="Movie night confession">
+  <div class="chapter-number">Chapter Six</div>
+  <h2 class="chapter-title">The Movie Night</h2>
+  <div class="divider"></div>
+  <p class="chapter-text">
+    We decided to watch a cartoon movie together. She was sleepy, shifting uncomfortably, 
+    trying not to touch me by putting her head near my shoulder without actually touching it.
+  </p>
+  <p class="chapter-text">
+    "If it's uncomfortable, feel free to put it on my shoulder," I said. 
+    She did. And she acted as if she fell asleep there for 1-2 hours.
+  </p>
+  <p class="chapter-text">
+    When she woke up, she wanted to watch my childhood videos. We watched them together, 
+    and with every reaction she made, every smile, every laugh, I couldn't hold it anymore. 
+    I had been planning to confess for 3-4 days. But in that moment, it just came out.
+  </p>
+  <p class="quote">"I love you."</p>
+  <p class="chapter-text">
+    She smiled. Put her head back on my shoulder.
+  </p>
+  <p class="quote">"Me too."</p>
+  <p class="chapter-text">I kissed her forehead. We kept watching.</p>
+</section>
+
+<section class="story-section">
+  <img class="chapter-img" src="images/chapter7.png" alt="Kneeling under the stars">
+  <div class="chapter-number">Chapter Seven</div>
+  <h2 class="chapter-title">"Let's Make It As It Should Be"</h2>
+  <div class="divider"></div>
+  <p class="chapter-text">
+    Walking home together, after confessing, just like that first long walk. The night was quiet. 
+    The streets were empty. And I knew.
+  </p>
+  <p class="chapter-text">
+    "Let's make it as it should be."
+  </p>
+  <p class="chapter-text">
+    I kneeled down.
+  </p>
+  <p class="quote">"Can I be your boyfriend?"</p>
+  <p class="chapter-text">
+    She said yes.
+  </p>
+  <p class="chapter-text">I held her hand. And that was it. That was the beginning.</p>
+</section>
+
+<section class="finale">
+  <h2>And So It Began</h2>
+  <p>From a waste of time<br>to the most meaningful times in my life.</p>
+  <div class="heart">&#x2764;</div>
+</section>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.chapter-img, .chapter-number, .chapter-title, .chapter-text, .divider, .quote').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
